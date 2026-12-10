@@ -18,21 +18,16 @@ recipe rather than the `mymodule/` layout used by the other chapters.
 ## Applying a recipe
 
 Copy a recipe folder into your site's `web/recipes/` directory and apply it with
-Drush 14. The recipe path is resolved relative to Drupal's docroot (the `web`
-directory), which is where `ddev drush` runs:
+the `recipe` command. The recipe path is resolved relative to Drupal's docroot (the `web`
+directory), which is where `ddev dr` runs:
 
 ```bash
 cp -r recipe2/my_blog /path/to/site/web/recipes/
-ddev drush recipe recipes/my_blog
-ddev drush cr
+ddev dr recipe recipes/my_blog
+ddev dr cr
 ```
 
-Core's own CLI is an alternative when Drush is unavailable
-(`recipe` is an alias of `recipe:apply`):
-
-```bash
-ddev exec vendor/bin/dr recipe recipes/my_blog
-```
+`recipe` (an alias of `recipe:apply`) is part of Drupal core's `dr`, so it works even without Drush installed.
 
 `recipe3/company_website` composes the other recipes, so `my_blog`, `my_events`,
 and `my_seo` must sit alongside it in `web/recipes/`. Apply a composed recipe on
@@ -64,4 +59,4 @@ stops with an *exists already and does not match* error.
   `system.site`.
 
 All other recipes were applied and verified on Drupal 12.0.0-beta2 (core
-`vendor/bin/dr recipe`; Drush 14 is the book's assumed version).
+`dr recipe`; the book uses Drush 15, which runs through `dr`).
