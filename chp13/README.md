@@ -12,17 +12,17 @@ Most of this chapter is configured through the administration UI, so only the re
 
 ## Usage
 
-Copy a module into `web/modules/custom/`, then enable the prerequisites and the module with Drush 14:
+Copy a module into `web/modules/custom/`, then enable the prerequisites and the module with `dr` (Drush 15 adds its commands to core's `dr`; extension lists are comma-separated):
 
 ```
-drush en language locale content_translation config_translation -y
-drush en my_config_translation_alter -y
+ddev dr en language,locale,content_translation,config_translation -y
+ddev dr en my_config_translation_alter -y
 ```
 
 To run the node translation script (set `$nid` first, and enable translation for the content type):
 
 ```
-drush php:script recipe2/scripts/add_translation.php
+ddev dr php:script /path/to/recipe2/scripts/add_translation.php
 ```
 
 The `.po` file is imported at Administration | Configuration | Regional and Language | User interface translation | Import, with the language set to Spanish.

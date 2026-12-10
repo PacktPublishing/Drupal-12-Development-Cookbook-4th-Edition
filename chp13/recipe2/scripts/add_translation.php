@@ -4,7 +4,7 @@
  * @file
  * Programmatically adds a Spanish translation to a node.
  *
- * Run with: drush php:script add_translation.php
+ * Run with: dr php:script add_translation.php (Drush 15)
  * Set $nid to the ID of an existing node of a translatable content type.
  */
 
