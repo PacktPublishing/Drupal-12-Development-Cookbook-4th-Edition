@@ -1,6 +1,6 @@
 # Chapter 9 -- Creating Forms with the Form API (`chp09/`)
 
-Each `recipeN/mymodule` folder is the state of the `mymodule` module at the end of recipe N. Copy one into `web/modules/custom/` and enable it with Drush 14 (`ddev drush en mymodule`, then `ddev drush cr`). Tested against Drupal 12.0.0-beta2 and PHP 8.5.
+Each `recipeN/mymodule` folder is the state of the `mymodule` module at the end of recipe N. Copy one into `web/modules/custom/` and enable it with `ddev dr en mymodule`, then `ddev dr cr` (Drush 15 adds its commands to core's `dr`). Tested against Drupal 12.0.0-beta2 and PHP 8.5.
 
 | Recipe | Routes |
 |--------|--------|
