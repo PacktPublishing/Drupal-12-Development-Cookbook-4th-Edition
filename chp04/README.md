@@ -22,18 +22,17 @@ the Tags vocabulary and field, or a Body field. The Blog views filter on
 prerequisites first:
 
 ```
-vendor/bin/dr recipe core/recipes/tags_taxonomy
-drush php:script chp04/setup/setup-article.php
+ddev dr recipe core/recipes/tags_taxonomy
+ddev dr php:script ../chp04/setup/setup-article.php
 ```
 
-With Drush 14 as above, or without Drush: `php chp04/setup/setup-article.php`
-from the project root. `setup/setup-article.php` creates the Article type,
+`php:script` is provided by Drush 15 (`ddev composer require drush/drush`); `dr` runs from the docroot, so adjust the path to wherever you placed the script. Without Drush, run `php chp04/setup/setup-article.php` from the project root. `setup/setup-article.php` creates the Article type,
 Body and Tags fields, their form and view displays, and six sample articles.
 
 ## Installing a recipe module
 
 Copy `recipeN/mymodule` to `web/modules/custom/mymodule` and run
-`drush en mymodule -y` (Drush 14).
+`ddev dr en mymodule -y`.
 
 ## Test results (12.0.0-beta2)
 
