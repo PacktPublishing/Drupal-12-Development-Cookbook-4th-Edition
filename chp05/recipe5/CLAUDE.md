@@ -3,7 +3,7 @@
 ## Drupal Version
 - Drupal 12.x
 - PHP 8.5+
-- Drush 14
+- Drush 15 (commands run through core's `dr`)
 
 ## Architecture
 - Project root: this directory
@@ -28,10 +28,10 @@
 - All custom code should pass PHPStan at level 5+
 
 ## Commands
-- Run Drush: `ddev drush <command>`
+- Run Drupal and Drush commands: `ddev dr <command>` (Drush 15 has no `drush` executable)
 - Run Composer: `ddev composer <command>`
-- Clear caches: `ddev drush cr`
-- Export config: `ddev drush cex -y`
-- Import config: `ddev drush cim -y`
+- Clear caches: `ddev dr cr`
+- Export config: `ddev dr config:export -y`
+- Import config: `ddev dr cim -y`
 - Run PHPCS: `ddev exec vendor/bin/phpcs --standard=Drupal,DrupalPractice web/modules/custom/`
 - Run PHPStan: `ddev exec vendor/bin/phpstan analyze web/modules/custom/`

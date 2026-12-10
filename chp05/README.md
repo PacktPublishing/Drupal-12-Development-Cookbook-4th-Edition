@@ -29,4 +29,4 @@ Project-root context and config files that help AI coding agents produce accurat
 
 - Tested on Drupal 12.0.0-beta2 (PHP 8.5). `composer require drupal/ai drupal/key` does not resolve: `drupal/ai` 1.4.x/1.5.x require `drupal/core ^10.5 || ^11.2`. Until the AI module declares Drupal 12 support, the `ai_tldr` module cannot be installed with a stock Composer workflow on Drupal 12.
 - `ai_tldr` lists `core_version_requirement: ^12`; it parses, installs, and its block renders correctly when the AI module is made installable on a test site (info.yml constraint widened locally). With no default chat provider it shows "No default chat provider configured."; with a provider it renders the summary.
-- Install Drush 14 (not 13) for the Drush commands in the chapter; the `CLAUDE.md` template now says Drush 14.
+- The book uses Drush 15, which adds its commands to Drupal core's `dr` (Drush 14 was never released). Run commands as `ddev dr <command>`; the `CLAUDE.md` template reflects this.
