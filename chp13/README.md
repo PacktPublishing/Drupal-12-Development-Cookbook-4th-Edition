@@ -1,6 +1,6 @@
 # Chapter 13: Multilingual and Internationalization
 
-Code examples for Chapter 13 of the Drupal 12 Development Cookbook. Tested on Drupal 12.0.0-beta2 (PHP 8.5).
+Code examples for Chapter 13 of the Drupal 12 Development Cookbook. Tested on Drupal 12.0.0 (PHP 8.5).
 
 Most of this chapter is configured through the administration UI, so only the recipes that present code have a folder here.
 
@@ -22,12 +22,14 @@ ddev dr en my_config_translation_alter -y
 To run the node translation script (set `$nid` first, and enable translation for the content type):
 
 ```
-ddev dr php:script /path/to/recipe2/scripts/add_translation.php
+ddev dr php:script ../add_translation.php
 ```
+
+`dr` runs from `web/`, so copy the script to the project root first (or use an absolute path inside the container, such as `/var/www/html/add_translation.php`); a bare relative path is resolved from `web/` and fails.
 
 The `.po` file is imported at Administration | Configuration | Regional and Language | User interface translation | Import, with the language set to Spanish.
 
 ## Notes
 
-- The Translation Management Tool (TMGMT) recipe has no custom code (only `composer require` and UI steps), and TMGMT has no Drupal 12 release yet, so nothing is included for it.
+- The Translation Management Tool (TMGMT) recipe has no custom code (only `composer require` and UI steps), and neither `drupal/tmgmt` (1.20.0 requires core `^10.3 || ^11`) nor `drupal/tmgmt_deepl` (2.4.x requires `^11.4`) has a Drupal 12 release yet (checked against 12.0.0), so nothing is included for it.
 - The script in `recipe2` writes a `body` field. Drupal 12's Standard profile no longer creates a Body field, so add one to the content type first or the value is ignored.
