@@ -1,6 +1,6 @@
 # Chapter 4: Displaying Content through Views
 
-Code for the Views recipes, tested on Drupal 12.0.0-beta2 (PHP 8.5).
+Code for the Views recipes, tested on Drupal 12.0.0 (PHP 8.5, Drush 15.0.0-rc1).
 
 | Folder | Provides | Config |
 |---|---|---|
@@ -34,7 +34,7 @@ Body and Tags fields, their form and view displays, and six sample articles.
 Copy `recipeN/mymodule` to `web/modules/custom/mymodule` and run
 `ddev dr en mymodule -y`.
 
-## Test results (12.0.0-beta2)
+## Test results (12.0.0)
 
 Recipes 1, 2, 3, 4 and 6 install cleanly and every display builds and executes
 with no validation errors. `/blog` returns 200 and lists the articles, the

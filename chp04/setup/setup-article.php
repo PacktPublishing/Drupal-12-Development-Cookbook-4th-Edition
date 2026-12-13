@@ -9,7 +9,7 @@
  * fresh Standard install, after applying the Tags recipe:
  *
  *   vendor/bin/dr recipe core/recipes/tags_taxonomy
- *   dr php:script chp04/setup/setup-article.php   (Drush 15 adds php:script to core's dr)
+ *   dr php:script ../chp04/setup/setup-article.php   (Drush 15 adds php:script to core's dr; the cwd is web/)
  *   (or, without Drush: php chp04/setup/setup-article.php)
  *
  * When run through `dr php:script` Drupal is already bootstrapped. To run
