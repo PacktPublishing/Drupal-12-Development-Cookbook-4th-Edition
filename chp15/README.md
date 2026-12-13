@@ -45,12 +45,13 @@ into your project, install Playwright, and run:
 ddev exec "DRUPAL_BASE_URL=https://your-site.ddev.site npx playwright test"
 ```
 
-The PHPUnit suites were run against Drupal 12.0.0-beta2 with PHP 8.5 and
-PHPUnit 12.5 (`drupal/core-dev:^12@beta`; unit 5 tests, kernel 1 test,
-functional 3 tests, all passing). Install core with source checkout
-(`composer reinstall drupal/core --prefer-source`) if `web/core/tests` is missing
-from the dist package. The five Playwright specs also passed (Chromium, Node 24,
-Playwright latest) against a fresh Drupal 12.0.0-beta2 standard install. Because
-Standard no longer creates a Basic page type, create a `page` content type, add
-the `field_chapter15_test` string field with the Camel case formatter, and a
+The PHPUnit suites were run against Drupal 12.0.0 with PHP 8.5 and
+PHPUnit 12.5.48 (`drupal/core-dev:^12`, which resolves without `@beta` now that
+12.0.0 is stable; 9 tests, 33 assertions across the unit, kernel and functional
+suites, all passing). The dist install of `drupal/core` still omits
+`web/core/tests`, so run `composer reinstall drupal/core --prefer-source` first.
+The five Playwright specs also passed (Chromium, Node 24, Playwright 1.66)
+against a fresh Drupal 12.0.0 standard install. Because Standard no longer
+creates a Basic page type, create a `page` content type, add the
+`field_chapter15_test` string field with the Camel case formatter, and a
 published node titled "Test Page" first (the specs rely on them).
