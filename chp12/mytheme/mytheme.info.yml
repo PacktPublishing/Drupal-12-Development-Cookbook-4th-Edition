@@ -25,4 +25,4 @@ libraries-extend:
     - mytheme/drupal.tablesort
 description: 'A custom theme generated from Starterkit'
 core_version_requirement: ^12
-generator: 'starterkit_theme:12.0.0-beta2'
+generator: 'starterkit_theme:12.0.0'
