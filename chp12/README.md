@@ -29,6 +29,8 @@ library. Install the theme from Appearance (`/admin/appearance`). Core no longer
 Olivero or Claro, so there is no frontend theme until you install one. Per the chapter's Drupal 12 target,
 `core_version_requirement` is set to `^12`.
 
+The R3 template (`input--email.html.twig`) is shown on the site-wide contact form. The Contact module moved out of core in Drupal 12, so install it first: `ddev composer require drupal/contact` (1.0.0 supports Drupal 12), `ddev dr en contact --yes`, create a contact form with machine name `feedback`, and grant Anonymous user **Use the site-wide contact form**. The Vite module mentioned in R6's There's more has no Drupal 12 release yet; the `vite.config.js` build here does not depend on it.
+
 ## File-to-recipe map
 
 | File | Recipe |
