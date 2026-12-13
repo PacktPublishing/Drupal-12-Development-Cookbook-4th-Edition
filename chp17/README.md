@@ -50,13 +50,20 @@ stops with an *exists already and does not match* error.
 - `recipe5/my_portfolio` ships the category and image fields and the form and
   view displays that the chapter describes (without a Body field).
 - `recipe3/my_seo` (and therefore `company_website`) needs `pathauto`,
-  `metatag`, `redirect`, and `simple_sitemap`. At the time of the Drupal
-  12.0.0-beta2 test none of them had a release that installs on Drupal 12, so
-  these two recipes fail at apply time with *"... is not a known module or
-  theme"* until those releases exist.
+  `metatag`, `redirect`, and `simple_sitemap` (plus their `ctools` and `token`
+  dependencies). On Drupal 12.0.0, `pathauto` 1.16, `metatag` 2.2, `ctools` 4.1,
+  and `token` 1.18 have stable releases that install, but `redirect` and
+  `simple_sitemap` only have development releases that declare Drupal 12
+  support (`^1.0@dev` and `^5.0@dev`). Run `composer require
+  drupal/pathauto drupal/metatag drupal/redirect drupal/simple_sitemap` on a
+  project with `minimum-stability` set to `dev` (and `prefer-stable` true);
+  otherwise Composer cannot resolve `redirect` and `simple_sitemap`. Without the
+  modules in the codebase, both recipes fail at apply time with *"... is not a
+  known module or theme"*.
 - `config` actions on config entities (for example `views.view.*`) must use
   `setProperties`; `simpleConfigUpdate` is only for simple configuration such as
   `system.site`.
 
-All other recipes were applied and verified on Drupal 12.0.0-beta2 (core
+All recipes, including `my_seo` and `company_website` with the contrib modules
+above, were applied and verified on Drupal 12.0.0 with Drush 15.0.0-rc1 (core
 `dr recipe`; the book uses Drush 15, which runs through `dr`).
