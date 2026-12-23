@@ -55,7 +55,6 @@ class CamelCaseFormatterDisplayTest extends BrowserTestBase {
       'bundle' => 'page',
       'description' => '',
       'required' => FALSE,
-      'settings' => ['link_to_entity' => FALSE],
     ])->save();
 
     $entity_display = EntityViewDisplay::load('node.page.default');

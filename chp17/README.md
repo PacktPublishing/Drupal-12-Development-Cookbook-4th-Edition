@@ -13,7 +13,7 @@ recipe rather than the `mymodule/` layout used by the other chapters.
 | `recipe3/my_seo` | Installs a curated set of SEO modules | Composing Recipes together |
 | `recipe3/company_website` | Composes `my_blog` + `my_events` + `my_seo` | Composing Recipes together |
 | `recipe4/my_site_setup` | Uses the `input` key to prompt for site name and email | Distributing and applying Recipes with Composer |
-| `recipe5/my_portfolio` | Portfolio content type plus `createIfNotExists` / `simpleConfigUpdate` config actions | Converting existing configuration to a Recipe |
+| `recipe5/my_portfolio` | Portfolio content type, its category vocabulary, and `grantPermissions` / `simpleConfigUpdate` config actions | Converting existing configuration to a Recipe |
 
 ## Applying a recipe
 
@@ -47,8 +47,8 @@ stops with an *exists already and does not match* error.
 - `company_website` no longer installs `admin_toolbar`/`admin_toolbar_search` or
   grants `access toolbar` (the permission was removed with the Toolbar module;
   applying it only logs a "Non-existent permission(s)" error).
-- `recipe5/my_portfolio` ships the category and image fields and the form and
-  view displays that the chapter describes (without a Body field).
+- `recipe5/my_portfolio` ships the category vocabulary, the category and
+  image fields, and the form and view displays that the chapter describes (without a Body field).
 - `recipe3/my_seo` (and therefore `company_website`) needs `pathauto`,
   `metatag`, `redirect`, and `simple_sitemap` (plus their `ctools` and `token`
   dependencies). On Drupal 12.0.0, `pathauto` 1.16, `metatag` 2.2, `ctools` 4.1,

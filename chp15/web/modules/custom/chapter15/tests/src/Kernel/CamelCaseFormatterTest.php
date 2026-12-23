@@ -55,7 +55,6 @@ class CamelCaseFormatterTest extends KernelTestBase {
       'entity_type' => 'node',
       'label' => 'Chapter15 Camel Case Field',
       'bundle' => 'page',
-      'settings' => ['link_to_entity' => FALSE],
     ])->save();
 
     $entity_display = EntityViewDisplay::load('node.page.default');

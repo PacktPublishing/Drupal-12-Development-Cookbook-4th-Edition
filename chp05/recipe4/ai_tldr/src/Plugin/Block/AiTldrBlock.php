@@ -9,6 +9,7 @@ use Drupal\ai\OperationType\Chat\ChatInput;
 use Drupal\ai\OperationType\Chat\ChatMessage;
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
@@ -30,8 +31,8 @@ final class AiTldrBlock extends BlockBase implements ContainerFactoryPluginInter
     $plugin_id,
     $plugin_definition,
     #[Autowire(service: 'ai.provider')]
-    private readonly AiProviderPluginManager $aiProvider,
-    private readonly RouteMatchInterface $routeMatch,
+    protected readonly AiProviderPluginManager $aiProvider,
+    protected readonly RouteMatchInterface $routeMatch,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
@@ -40,15 +41,31 @@ final class AiTldrBlock extends BlockBase implements ContainerFactoryPluginInter
    * {@inheritdoc}
    */
   public function build(): array {
+    $build = [];
+    $cacheability = (new CacheableMetadata())->addCacheContexts(['route']);
+
     $node = $this->routeMatch->getParameter('node');
-    if (!$node instanceof NodeInterface || !$node->hasField('body')) {
-      return [];
-    }
-    $body = $node->get('body')->value ?? '';
-    if ($body === '') {
-      return [];
+    if ($node instanceof NodeInterface && $node->hasField('body')) {
+      $access = $node->access('view', NULL, TRUE)
+        ->andIf($node->get('body')->access('view', NULL, TRUE));
+      $cacheability->addCacheableDependency($node)
+        ->addCacheableDependency($access);
+
+      $body = $node->get('body')->value ?? '';
+      if ($access->isAllowed() && $body !== '') {
+        $build = $this->summarize($body);
+        $cacheability->setCacheMaxAge(isset($build['#items']) ? 3600 : 0);
+      }
     }
 
+    $cacheability->applyTo($build);
+    return $build;
+  }
+
+  /**
+   * Asks the default chat provider for a one-sentence summary.
+   */
+  private function summarize(string $body): array {
     $defaults = $this->aiProvider->getDefaultProviderForOperationType('chat');
     if (empty($defaults['provider_id']) || empty($defaults['model_id'])) {
       return ['#markup' => $this->t('No default chat provider configured.')];
@@ -72,11 +89,6 @@ final class AiTldrBlock extends BlockBase implements ContainerFactoryPluginInter
       '#theme' => 'item_list',
       '#title' => $this->t('TL;DR'),
       '#items' => [$summary],
-      '#cache' => [
-        'tags' => $node->getCacheTags(),
-        'contexts' => ['route'],
-        'max-age' => 3600,
-      ],
     ];
   }
 

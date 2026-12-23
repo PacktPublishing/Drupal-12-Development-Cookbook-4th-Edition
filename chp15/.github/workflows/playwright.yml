@@ -29,6 +29,8 @@ jobs:
       - name: Run Playwright tests
         env:
           DRUPAL_BASE_URL: ${{ secrets.DRUPAL_BASE_URL }}
+          DRUPAL_TEST_USERNAME: ${{ secrets.DRUPAL_TEST_USERNAME }}
+          DRUPAL_TEST_PASSWORD: ${{ secrets.DRUPAL_TEST_PASSWORD }}
         run: npx playwright test
 
       - name: Upload HTML report

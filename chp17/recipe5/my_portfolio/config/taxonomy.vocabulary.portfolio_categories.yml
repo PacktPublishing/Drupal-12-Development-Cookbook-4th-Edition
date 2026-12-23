@@ -1,0 +1,7 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Portfolio Categories'
+vid: portfolio_categories
+description: 'Categories for portfolio items.'
+weight: 0
