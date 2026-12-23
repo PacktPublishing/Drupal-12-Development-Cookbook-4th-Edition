@@ -31,5 +31,5 @@ The `.po` file is imported at Administration | Configuration | Regional and Lang
 
 ## Notes
 
-- The *Translating content with AI Translate* recipe has no custom code (only `composer require` and UI steps), so nothing is included for it. It uses `drupal/ai_translate` (1.4.5 supports Drupal 12) with the Drupal AI module and provider set up in Chapter 5; `drupal/ai_provider_openrouter` has no Drupal 12 release yet (see the chp05 README). This recipe replaces the D10 edition's TMGMT recipe because `drupal/tmgmt` 1.20 fatals on Drupal 12.0.0.
+- The *Translating content with AI Translate* recipe has no custom code (only `composer require` and UI steps), so nothing is included for it. It uses `drupal/ai_translate` (1.4.5 supports Drupal 12) with the Drupal AI module and provider set up in Chapter 5; the chp05 README lists the modules to install. This recipe replaces the D10 edition's TMGMT recipe because `drupal/tmgmt` 1.20 fatals on Drupal 12.0.0.
 - The script in `recipe2` writes a `body` field. Drupal 12's Standard profile no longer creates a Body field, so add one to the content type first or the value is ignored.

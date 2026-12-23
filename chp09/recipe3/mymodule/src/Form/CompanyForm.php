@@ -26,7 +26,6 @@ class CompanyForm extends ConfigFormBase {
       '#default_value' => $company_settings->get('company_name'),
       '#description' => 'Enter the official company name (2-255 characters).',
       '#maxlength' => 255,
-      '#minlength' => 2,
     ];
     $form['company_telephone'] = [
       '#type' => 'tel',
@@ -84,6 +83,12 @@ class CompanyForm extends ConfigFormBase {
   public function validateForm(array &$form,
     FormStateInterface $form_state): void {
     $company_name = $form_state->getValue('company_name');
+    if (mb_strlen($company_name) < 2) {
+      $form_state->setErrorByName(
+        'company_name',
+        'Company name must be at least 2 characters long.'
+      );
+    }
     if (str_contains($company_name, 'foo')) {
       $form_state->setErrorByName(
         'company_name',
@@ -92,7 +97,7 @@ class CompanyForm extends ConfigFormBase {
     }
 
     $telephone = $form_state->getValue('company_telephone');
-    if (!empty($telephone) && strlen($telephone) < 7) {
+    if (strlen($telephone) < 7) {
       $form_state->setErrorByName(
         'company_telephone',
         'Telephone number must be at least 7 characters long.'

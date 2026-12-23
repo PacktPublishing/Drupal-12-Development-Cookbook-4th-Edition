@@ -17,14 +17,6 @@ config:
         - 'edit own portfolio content'
         - 'delete own portfolio content'
         - 'edit any portfolio content'
-    taxonomy.vocabulary.portfolio_categories:
-      createIfNotExists:
-        langcode: en
-        status: true
-        name: 'Portfolio Categories'
-        vid: portfolio_categories
-        description: 'Categories for portfolio items.'
-        weight: 0
     system.site:
       simpleConfigUpdate:
         page.front: /portfolio

@@ -27,8 +27,8 @@ Project-root context and config files that help AI coding agents produce accurat
 
 ## Drupal 12 testing notes
 
-- Re-tested on Drupal 12.0.0 (PHP 8.5, Drush 15.0.0-rc1 through `ddev dr`).
-- `drupal/ai` now has a Drupal 12-compatible release: `1.6.0-beta1` (`drupal/core ^11.4 || ^12`). It is a beta, so on a project with `minimum-stability: stable` use `ddev composer require 'drupal/ai:^1.6@beta' drupal/key`. `drupal/key` 1.23.0 supports `^10.3 || ^11 || ^12`. The AI module pulls in `drupal/ai_ckeditor` (1.5.0-beta6) and `drupal/ai_content_suggestions` (1.5.3) as dependencies.
-- `drupal/ai_provider_openrouter` (latest 1.1.10) still requires `drupal/core ^10.5 || ^11.2`, so it cannot be installed on Drupal 12 yet, and `ddev dr en ai,ai_provider_openrouter,key --yes` fails with "could not be found as a module". `ddev dr en ai,key --yes` works.
-- `ddev dr en ai_tldr --yes` installs cleanly (the November `Class "ai_requirements" does not exist` error is gone).
-- `ai_tldr` (`core_version_requirement: ^12`) was tested with the AI module's `EchoAI` test provider (`ai_test`, copied out of `ai/tests/modules`) as the default chat provider: the block returns the echoed summary in an `item_list`; with no default provider it shows "No default chat provider configured."
+- Tested on Drupal 12.0.1 (PHP 8.5, Drush 15 through `ddev dr`) with Drupal AI 1.6.0.
+- Install command from Recipe 1: `ddev composer require "drupal/ai:^1.6" "drupal/ai_ckeditor:^1.5@beta" drupal/ai_provider_openai_compatible drupal/key`. AI CKEditor is requested explicitly because its only Drupal 12 release is a beta.
+- The chapter connects to OpenRouter through `drupal/ai_provider_openai_compatible` (1.3.0, stable, supports Drupal 12). `drupal/ai_provider_openrouter` has no Drupal 12 release.
+- `ai_tldr` was tested against a live OpenRouter model (`openrouter/free`) as the default chat provider. With no default provider, it shows "No default chat provider configured."
+- `AiTldrBlock` checks view access to the node and its body field, and attaches cache metadata on every path. A failed request is not cached.

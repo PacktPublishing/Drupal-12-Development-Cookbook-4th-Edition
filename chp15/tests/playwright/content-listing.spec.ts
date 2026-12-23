@@ -1,14 +1,20 @@
 import { test, expect } from '@playwright/test';
 
+const username = process.env.DRUPAL_TEST_USERNAME;
+const password = process.env.DRUPAL_TEST_PASSWORD;
+if (!username || !password) {
+  throw new Error('Set DRUPAL_TEST_USERNAME and DRUPAL_TEST_PASSWORD');
+}
+
 // Shared setup: every test in this file starts logged in as the admin user.
 // Moving the login into a beforeEach hook keeps the individual tests focused
 // on what they are actually asserting.
 test.beforeEach(async ({ page }) => {
   await page.goto('/user/login');
-  await page.getByLabel('Username').fill('admin');
-  await page.getByLabel('Password').fill('admin');
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page).toHaveURL(/\/user\/\d+/);
+  await expect(page).toHaveURL(url => /\/user\/\d+\/?$/.test(url.pathname));
 });
 
 test.describe('Content administration listing', () => {
